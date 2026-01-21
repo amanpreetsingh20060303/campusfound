@@ -1,0 +1,4 @@
+werkzeug
+email_validator
+python-dotenv
+flask-login

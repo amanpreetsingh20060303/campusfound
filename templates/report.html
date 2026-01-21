@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+    <h1 class="animate-fade-in" style="margin-bottom: 2rem; text-align: center;">Report Found Item</h1>
+
+    <div class="glass-card animate-fade-in" style="animation-delay: 0.1s;">
+        <form action="{{ url_for('report_item') }}" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">What is it?</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Blue Hydro Flask, Calculus Textbook"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Where did you find it?</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Library Room 304, Main Cafeteria"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4"
+                    placeholder="Describe the item... Any distinguishing marks?" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Image (Optional)</label>
+                <div style="position: relative; height: 150px; border: 2px dashed var(--glass-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; overflow: hidden;"
+                    onclick="document.getElementById('image-upload').click()">
+                    <div id="image-preview"
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; display: none;">
+                    </div>
+                    <div style="text-align: center; color: var(--text-secondary);">
+                        <i class="fas fa-cloud-upload-alt fa-2x" style="margin-bottom: 0.5rem;"></i>
+                        <p>Click to upload</p>
+                    </div>
+                </div>
+                <input type="file" id="image-upload" name="image" accept="image/*" style="display: none;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Submit Report</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

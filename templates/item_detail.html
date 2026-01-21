@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade-in" style="margin-top: 2rem;">
+    <a href="{{ url_for('home') }}"
+        style="color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Items
+    </a>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+        <!-- Image Section -->
+        <div class="glass-card" style="padding: 1rem;">
+            {% if item.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="{{ item.title }}"
+                style="width: 100%; border-radius: 8px;">
+            {% else %}
+            <div
+                style="height: 400px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-secondary);">
+                <i class="fas fa-box-open fa-5x"></i>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Info & Claim Section -->
+        <div>
+            <span
+                style="font-size: 0.9rem; color: var(--accent-primary); letter-spacing: 2px; text-transform: uppercase;">Found
+                Item</span>
+            <h1 style="font-size: 3rem; margin: 0.5rem 0 1.5rem; line-height: 1.1;">{{ item.title }}</h1>
+
+            <div style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 0.5rem;">Description</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">{{ item.description }}</p>
+            </div>
+
+            <div style="display: flex; gap: 2rem; margin-bottom: 3rem;">
+                <div>
+                    <h4 style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.2rem;">Location Found
+                    </h4>
+                    <p style="font-size: 1.1rem;"><i class="fas fa-map-pin"
+                            style="color: var(--accent-secondary); margin-right: 0.5rem;"></i> {{ item.location_found }}
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.2rem;">Date Reported
+                    </h4>
+                    <p style="font-size: 1.1rem;"><i class="far fa-calendar"
+                            style="color: var(--accent-secondary); margin-right: 0.5rem;"></i> {{
+                        item.date_reported.strftime('%B %d, %Y') }}</p>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem;">Is this yours?</h3>
+                <form action="{{ url_for('claim_item', item_id=item.id) }}" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Student ID / Contact Email</label>
+                        <input type="text" id="contact" name="contact" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="proof">Proof of Ownership</label>
+                        <textarea id="proof" name="proof" rows="3"
+                            placeholder="Describe unique details, contents, or scratches only you would know..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Claim Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media (max-width: 900px) {
+        div[style*="grid-template-columns"] {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+        }
+    }
+</style>
+{% endblock %}
